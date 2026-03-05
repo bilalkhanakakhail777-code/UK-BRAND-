@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>UK BRAND</title>
+
+<script src="https://cdn.jsdelivr.net/npm/emailjs-com@3/dist/email.min.js"></script>
+
+<style>
+
+body{
+margin:0;
+font-family:Arial;
+background:#f5f5f5;
+}
+
+header{
+display:flex;
+align-items:center;
+justify-content:center;
+gap:10px;
+padding:15px;
+background:#000;
+color:#fff;
+}
+
+header img{
+height:40px;
+}
+
+.hero{
+height:85vh;
+background:url("https://i.ibb.co/VyGCqd0/IMG-20260305-WA0027-1.jpg") center/cover;
+display:flex;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+text-align:center;
+color:white;
+}
+
+.hero h1{
+font-size:50px;
+margin:0;
+}
+
+.hero p{
+font-size:20px;
+}
+
+.hero button{
+padding:15px 30px;
+font-size:18px;
+background:#ff9800;
+border:none;
+cursor:pointer;
+margin-top:20px;
+border-radius:6px;
+}
+
+.products{
+padding:25px;
+display:flex;
+gap:20px;
+overflow-x:auto;
+scroll-behavior:smooth;
+}
+
+.card{
+background:white;
+min-width:260px;
+border-radius:10px;
+padding:10px;
+box-shadow:0 3px 10px rgba(0,0,0,0.15);
+text-align:center;
+}
+
+.card img{
+width:100%;
+border-radius:10px;
+}
+
+.price{
+font-size:18px;
+font-weight:bold;
+margin:10px 0;
+}
+
+.card button{
+background:#000;
+color:#fff;
+border:none;
+padding:10px;
+width:100%;
+cursor:pointer;
+border-radius:6px;
+}
+
+.cart-icon{
+position:fixed;
+top:20px;
+right:20px;
+background:black;
+color:white;
+padding:12px 18px;
+border-radius:30px;
+cursor:pointer;
+z-index:999;
+}
+
+.cart-count{
+background:red;
+border-radius:50%;
+padding:3px 8px;
+margin-left:5px;
+}
+
+.cart{
+position:fixed;
+right:-350px;
+top:0;
+width:320px;
+height:100%;
+background:white;
+box-shadow:-3px 0 15px rgba(0,0,0,0.2);
+padding:20px;
+transition:.3s;
+overflow:auto;
+z-index:999;
+}
+
+.cart.open{
+right:0;
+}
+
+.cart input{
+width:100%;
+padding:10px;
+margin-top:10px;
+border:1px solid #ccc;
+border-radius:5px;
+}
+
+.cart button{
+width:100%;
+padding:12px;
+margin-top:12px;
+background:#ff9800;
+border:none;
+cursor:pointer;
+border-radius:5px;
+}
+
+.whatsapp{
+position:fixed;
+bottom:20px;
+right:20px;
+background:#25D366;
+color:white;
+font-size:24px;
+padding:15px;
+border-radius:50%;
+text-decoration:none;
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+<img src="https://i.ibb.co/60Rzwpgr/IMG-20260305-WA0000.jpg">
+<h2>UK BRAND</h2>
+</header>
+
+<section class="hero">
+<h1>Fresh Finds Best Prices</h1>
+<p>Premium Clothing Collection</p>
+<button onclick="document.getElementById('products').scrollIntoView()">Shop Now</button>
+</section>
+
+<section id="products" class="products"></section>
+
+<div class="cart-icon" onclick="toggleCart()">
+Cart <span id="count" class="cart-count">0</span>
+</div>
+
+<div id="cart" class="cart">
+
+<h3>Your Cart</h3>
+
+<div id="cartItems"></div>
+
+<h4>Customer Details</h4>
+
+<input id="name" placeholder="Customer Name">
+<input id="phone" placeholder="Phone Number">
+
+<button onclick="sendOrder()">Send Order</button>
+
+</div>
+
+<a class="whatsapp" href="https://wa.me/923038457357">💬</a>
+
+<script>
+
+emailjs.init("YOUR_PUBLIC_KEY");
+
+const products=[
+
+{name:"Product 1",price:6499,img:"https://i.ibb.co/VyGCqd0/IMG-20260305-WA0027-1.jpg"},
+{name:"Product 2",price:6499,img:"https://i.ibb.co/RGGRbtLy/IMG-20260305-WA0025-1.jpg"},
+{name:"Product 3",price:6499,img:"https://i.ibb.co/VpQzkbP6/IMG-20260305-WA0023.jpg"},
+{name:"Product 4",price:5999,img:"https://i.ibb.co/RTV7J32V/IMG-20260305-WA0019.jpg"},
+{name:"Product 5",price:5999,img:"https://i.ibb.co/dwGSYmK8/IMG-20260305-WA0020.jpg"},
+{name:"Product 6",price:6499,img:"https://i.ibb.co/v4pdgyf3/IMG-20260305-WA0016.jpg"},
+{name:"Product 7",price:5999,img:"https://i.ibb.co/0yW79qLX/IMG-20260305-WA0024.jpg"},
+{name:"Product 8",price:4499,img:"https://i.ibb.co/0V6XcjP2/IMG-20260305-WA0014.jpg"},
+{name:"Product 9",price:4499,img:"https://i.ibb.co/SXc8fC47/IMG-20260305-WA0012.jpg"},
+{name:"Product 10",price:3499,img:"https://i.ibb.co/8n7WcqnM/IMG-20260305-WA0009.jpg"},
+{name:"Product 11",price:6499,img:"https://i.ibb.co/LD0sYDPL/IMG-20260305-WA0008.jpg"},
+{name:"Product 12",price:6499,img:"https://i.ibb.co/V8LRncG/IMG-20260305-WA0006.jpg"},
+{name:"Product 13",price:3499,img:"https://i.ibb.co/GQ9F2JWD/IMG-20260305-WA0004.jpg"},
+{name:"Product 14",price:3499,img:"https://i.ibb.co/Z18Ht5qX/IMG-20260305-WA0002.jpg"}
+
+];
+
+const container=document.getElementById("products");
+
+products.forEach((p,i)=>{
+
+container.innerHTML+=`
+<div class="card">
+<img src="${p.img}">
+<h4>${p.name}</h4>
+<div class="price">Rs ${p.price}</div>
+<button onclick="addToCart(${i})">Add to Cart</button>
+</div>
+`;
+
+});
+
+let cart=[];
+
+function addToCart(i){
+
+cart.push(products[i]);
+
+updateCart();
+
+}
+
+function updateCart(){
+
+document.getElementById("count").innerText=cart.length;
+
+let html="";
+
+cart.forEach(p=>{
+html+=`<p>${p.name} - Rs ${p.price}</p>`;
+});
+
+document.getElementById("cartItems").innerHTML=html;
+
+}
+
+function toggleCart(){
+
+document.getElementById("cart").classList.toggle("open");
+
+}
+
+function sendOrder(){
+
+let name=document.getElementById("name").value;
+let phone=document.getElementById("phone").value;
+
+if(name=="" || phone==""){
+alert("Please fill name and phone");
+return;
+}
+
+let items=cart.map(p=>p.name+" Rs"+p.price).join(", ");
+
+emailjs.send("YOUR_SERVICE_ID","YOUR_TEMPLATE_ID",{
+
+name:name,
+phone:phone,
+items:items
+
+}).then(function(){
+
+alert("Order Sent Successfully!");
+
+cart=[];
+updateCart();
+
+});
+
+}
+
+</script>
+
+</body>
+</html>
